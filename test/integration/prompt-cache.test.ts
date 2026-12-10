@@ -152,7 +152,9 @@ async function harness(
 		allowModelNetwork: false,
 	});
 	await runtime.setRuntimeApiKey("anthropic", "synthetic-offline-key");
-	const baseModel = compat.getModel("anthropic", "claude-sonnet-4-5");
+	// Pi 1.8 dropped claude-sonnet-4-5 from its catalog; 4-6 exists in every
+	// tested version. Only its serializer matters, the key is synthetic.
+	const baseModel = compat.getModel("anthropic", "claude-sonnet-4-6");
 	assert.ok(baseModel);
 	const model = {
 		...baseModel,
