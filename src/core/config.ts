@@ -1,5 +1,5 @@
 import { error, warn } from "./diagnostics.js";
-import { isSafeId } from "./ids.js";
+import { isSafeId, MAX_BINDING_ID_LENGTH } from "./ids.js";
 import { readTextIfExists, stripBom } from "./paths.js";
 import { resolveRef } from "./refs.js";
 import {
@@ -313,7 +313,7 @@ function validateBinding(
 	}
 	const id = raw.id;
 	const profile = raw.profile;
-	if (typeof id !== "string" || !isSafeId(id)) {
+	if (typeof id !== "string" || !isSafeId(id, MAX_BINDING_ID_LENGTH)) {
 		diagnostics.push(
 			warn(
 				"config-binding-id",

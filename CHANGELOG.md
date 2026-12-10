@@ -5,6 +5,15 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project follows the `0.y.z` convention used by its author: `PATCH` for
 compatible fixes, `MINOR` for features or breaking changes.
 
+## [Unreleased]
+
+### Fixed
+
+- Binding a long profile id to a long model id from the menu no longer fails
+  with "Binding id ... is not valid; pass --id". Binding ids are never file
+  names, so they now allow up to 128 characters instead of the 64 that profile
+  ids keep.
+
 ## 0.11.1 - 2026-11-01
 
 ### Fixed

@@ -460,6 +460,51 @@ describe("extension integration (real runner, simulated transport)", () => {
 		});
 	});
 
+	it("binds a long profile id to a long model id from the menu", async () => {
+		const harness = await setup({
+			models: [{ provider: "opencode-go", id: "deepseek-v4.1-flash" }],
+			selectAnswers: [
+				"Manage model bindings",
+				"Add a binding to a model",
+				"global:deepseek-jailbreak-min-checkpoints-v2",
+				"opencode-go",
+				"deepseek-v4.1-flash",
+			],
+		});
+		fs.writeFileSync(
+			path.join(
+				harness.agentDir,
+				"system-prompts",
+				"profiles",
+				"deepseek-jailbreak-min-checkpoints-v2.md",
+			),
+			"LONG PROFILE BODY",
+		);
+		const command = harness.runner.getCommand("sp");
+		await command?.handler("reload", harness.runner.createCommandContext());
+		await command?.handler("", harness.runner.createCommandContext());
+		const config = JSON.parse(
+			fs.readFileSync(
+				path.join(harness.agentDir, "system-prompts", "config.json"),
+				"utf8",
+			),
+		);
+		expect(config.bindings?.[0]?.id).toBe(
+			"deepseek-jailbreak-min-checkpoints-v2-opencode-go-deepseek-v4.1-flash",
+		);
+		// The saved binding must survive loading and fire for its model.
+		harness.setModel({
+			provider: "opencode-go",
+			id: "deepseek-v4.1-flash",
+		} as unknown as Model<Api>);
+		await command?.handler("validate", harness.runner.createCommandContext());
+		const report = harness.notices.at(-1) ?? "";
+		expect(report).toContain(
+			"resolved: global:deepseek-jailbreak-min-checkpoints-v2",
+		);
+		expect(report).toContain("diagnostics: 0");
+	});
+
 	it("binds to one model of any provider from the any-provider step", async () => {
 		const harness = await setup({
 			models: [

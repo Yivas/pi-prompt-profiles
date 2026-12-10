@@ -6,7 +6,7 @@ import type {
 } from "@earendil-works/pi-coding-agent";
 import { composeManagedBlock, stripManagedBlocks } from "../core/compose.js";
 import { loadConfigFile } from "../core/config.js";
-import { isSafeId } from "../core/ids.js";
+import { isSafeId, MAX_BINDING_ID_LENGTH } from "../core/ids.js";
 import { matchRule } from "../core/match.js";
 import {
 	atomicWriteFile,
@@ -1181,8 +1181,12 @@ async function handleBind(
 			/[^A-Za-z0-9._-]/g,
 			"-",
 		);
-	if (!isSafeId(bindingId)) {
-		notify(ctx, `Binding id "${bindingId}" is not valid; pass --id.`, "error");
+	if (!isSafeId(bindingId, MAX_BINDING_ID_LENGTH)) {
+		notify(
+			ctx,
+			`Binding id "${bindingId}" is not valid; pass --id with up to ${MAX_BINDING_ID_LENGTH} letters, digits, ".", "_" or "-".`,
+			"error",
+		);
 		return;
 	}
 	const binding: Binding = {
