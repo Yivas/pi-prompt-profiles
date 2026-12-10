@@ -1184,7 +1184,7 @@ async function handleBind(
 	if (!isSafeId(bindingId, MAX_BINDING_ID_LENGTH)) {
 		notify(
 			ctx,
-			`Binding id "${bindingId}" is not valid; pass --id with up to ${MAX_BINDING_ID_LENGTH} letters, digits, ".", "_" or "-".`,
+			`Binding id "${bindingId}" is not valid; pass --id with up to ${MAX_BINDING_ID_LENGTH} letters, digits, ".", "_" or "-", starting with a letter or digit and without "..".`,
 			"error",
 		);
 		return;
