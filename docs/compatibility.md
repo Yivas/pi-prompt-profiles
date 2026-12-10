@@ -2,7 +2,7 @@
 
 This document records the Pi contracts this extension depends on. It is not a
 summary of upstream `main`. The original audit covered 0.85.1; the prompt
-delivery path was also tested against an existing Pi 1.4.0 installation.
+delivery path was also tested against existing Pi 1.4.0 and 1.8.0 installations.
 
 ## Verified environment
 
@@ -28,13 +28,15 @@ Source files read in full and used as the ground truth:
 - `dist/core/agent-session.js`, `dist/core/sdk.js`
 - `node_modules/@earendil-works/pi-ai/dist/types.d.ts`
 
-Minimum supported version remains **0.85.1**. Version 0.11.1 also has an offline
-integration matrix for **1.4.0**. Other versions are not verified.
+Minimum supported version remains **0.85.1**. Version 0.11.2 also has an offline
+integration matrix for **1.8.0**. Version 0.11.1 passed the same matrix on
+**1.4.0**. Other versions are not verified.
 
 | Pi | Injection | Cache boundary |
 | --- | --- | --- |
 | 0.85.1 | Complete `systemPrompt` return, used as the turn's prompt | Tool changes can rebuild the native prefix; no delta-preservation claim |
 | 1.4.0 | Complete `systemPrompt` return, projected as the request's system message | Same: a forced prompt carries no sections, so tool changes rebuild the header while a profile is active |
+| 1.8.0 | Same as 1.4.0 | Same as 1.4.0 |
 
 The extension registers the same hooks on every supported version and does not
 read `VERSION` to branch behavior. The transport matrix uses real loading, AgentSession and serialization, captures

@@ -3,8 +3,8 @@ title: Compatibility
 description: Verified Pi contracts, the supported version and known limits.
 ---
 
-Version 0.11.1 has an offline transport matrix for Pi **0.85.1** and **1.4.0**;
-other versions are unverified. The full audit, with file references, is in
+Version 0.11.2 has an offline transport matrix for Pi **0.85.1** and **1.8.0**.
+Other versions are unverified. The full audit, with file references, is in
 [`docs/compatibility.md`](https://github.com/Yivas/pi-prompt-profiles/blob/main/docs/compatibility.md).
 
 ## Contracts used

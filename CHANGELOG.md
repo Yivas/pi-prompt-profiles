@@ -5,7 +5,7 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project follows the `0.y.z` convention used by its author: `PATCH` for
 compatible fixes, `MINOR` for features or breaking changes.
 
-## [Unreleased]
+## 0.11.2 - 2026-12-10
 
 ### Fixed
 
@@ -13,6 +13,12 @@ compatible fixes, `MINOR` for features or breaking changes.
   with "Binding id ... is not valid; pass --id". Binding ids are never file
   names, so they now allow up to 128 characters instead of the 64 that profile
   ids keep.
+
+### Testing
+
+- The offline prompt-cache matrix now runs against Pi 1.8.0, which dropped the
+  catalog model the tests used. It passes there with no change to the
+  extension.
 
 ## 0.11.1 - 2026-11-01
 
